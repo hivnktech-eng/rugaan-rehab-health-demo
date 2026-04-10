@@ -1,0 +1,67 @@
+.about-page .page-header {
+  padding: 180px 0 80px;
+  background: var(--bg-surface);
+  text-align: center;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.story-image img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.story-content h2 {
+  font-size: 3rem;
+  margin-bottom: 30px;
+}
+
+.story-content p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.mission-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.value-item h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: var(--secondary);
+}
+
+.value-item p {
+  font-size: 0.95rem;
+}
+
+.minimal-team-text {
+  padding: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.05);
+  font-size: 1.2rem;
+}
+
+@media (max-width: 992px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+}
+
+@media (max-width: 576px) {
+  .mission-values {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,64 @@
+.contact-cta {
+  padding: 100px 0;
+  background: var(--bg-surface);
+}
+
+.cta-card {
+  padding: 80px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(15, 76, 92, 0.05) 0%, rgba(115, 147, 126, 0.05) 100%);
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+.cta-content h2 span {
+  color: var(--secondary);
+}
+
+.cta-content p {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.cta-info {
+  display: flex;
+  gap: 40px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .cta-card {
+    padding: 40px 20px;
+  }
+  
+  .cta-content h2 {
+    font-size: 2.5rem;
+  }
+  
+  .cta-info {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

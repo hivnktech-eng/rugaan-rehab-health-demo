@@ -1,0 +1,93 @@
+.services-page .page-header {
+  padding: 180px 0 80px;
+  background: var(--bg-surface);
+  text-align: center;
+}
+
+.services-page .page-header h1 {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.services-page .page-header h1 span {
+  color: var(--secondary);
+}
+
+.services-page .page-header p {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.service-detail-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-bottom: 120px;
+}
+
+.service-detail-card.reverse {
+  direction: rtl;
+}
+
+.service-detail-card.reverse .service-info {
+  direction: ltr;
+}
+
+.service-image img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+.service-info h2 {
+  font-size: 2.5rem;
+  margin-bottom: 24px;
+}
+
+.service-info p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.service-meta {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.price-tag {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+@media (max-width: 992px) {
+  .service-detail-card, .service-detail-card.reverse {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    direction: ltr;
+  }
+  
+  .feature-list {
+    grid-template-columns: 1fr;
+  }
+}
