@@ -17,10 +17,10 @@ const servicesDetail = [
     icon: <Brain />
   },
   {
-    title: "Sports Science & Performance",
+    title: "Sports Performance & Recovery",
     image: physioImg,
-    description: "Elite athlete recovery and performance optimization using biomechanical analysis and rapid recovery protocols.",
-    features: ["Biomechanical Screening", "Injury Prevention", "Strength Conditioning", "Dry Needling"],
+    description: "Specialized athlete recovery and performance optimization using professional movement analysis and rapid recovery protocols.",
+    features: ["Movement Screening", "Injury Prevention", "Strength Conditioning", "Therapeutic Recovery"],
     price: "₹1,500/session",
     icon: <Activity />
   },

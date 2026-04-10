@@ -133,7 +133,19 @@
 
 @media (max-width: 992px) {
   .dashboard-grid { grid-template-columns: 1fr; }
-  .booking-card { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .card-badge { position: static; margin-bottom: 10px; }
+  .booking-card { flex-direction: column; align-items: flex-start; gap: 20px; position: relative; }
+  .card-badge { position: absolute; top: 15px; right: 20px; margin-bottom: 0; }
   .cancel-btn { align-self: flex-end; }
+}
+
+@media (max-width: 480px) {
+  .dashboard-page { padding-top: 100px; }
+  .booking-card { padding: 20px; }
+  .info-meta { flex-direction: column; gap: 8px; }
+  .status-card { padding: 20px; }
+}
+
+@media (max-width: 360px) {
+  .booking-info h3 { font-size: 1.1rem; }
+  .info-meta { font-size: 0.75rem; }
 }

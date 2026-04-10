@@ -109,3 +109,14 @@
   .service-masonry-card:nth-child(even) { margin-top: 0; }
   .service-masonry-card { min-height: auto; padding: 40px; }
 }
+
+@media (max-width: 480px) {
+  .service-masonry-card { padding: 30px 20px; }
+  .card-content h3 { font-size: 1.5rem; }
+  .services-header { margin-bottom: 40px; }
+}
+
+@media (max-width: 360px) {
+  .card-content h3 { font-size: 1.3rem; }
+  .card-content p { font-size: 0.9rem; }
+}

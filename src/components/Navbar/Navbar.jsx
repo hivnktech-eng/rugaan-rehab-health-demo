@@ -20,6 +20,15 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => { document.body.style.overflow = 'unset'; };
+  }, [isOpen]);
+
+  useEffect(() => {
     setIsOpen(false);
     window.scrollTo(0, 0);
   }, [location]);
@@ -32,43 +41,33 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''} ${isOpen ? 'nav-open' : ''}`}>
       <div className="navbar-container">
         <Link to="/" className="logo">
           <div className="logo-orb">
             <HeartPulse size={20} />
           </div>
-          <div className="logo-text">
-            <span className="brand-name">Rugaan</span>
-            <span className="brand-sub">Rehab · Health</span>
-          </div>
+          <div className="brand-name">Rugaan</div>
         </Link>
 
         {/* Desktop Nav */}
         <div className="nav-main">
-          <ul className="nav-menu">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link 
-                  to={link.path} 
-                  className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
-                >
-                  {link.name}
-                  <div className="link-dot"></div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {navLinks.map((link) => (
+            <Link 
+              key={link.name}
+              to={link.path} 
+              className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
+            >
+              {link.name}
+            </Link>
+          ))}
         </div>
 
         <div className="nav-actions">
-          <button onClick={() => openBooking()} className="btn btn-primary nav-cta hide-mobile">
-            Book Specialist
-          </button>
           <Link to="/dashboard" className="dashboard-link">
-            <User size={22} />
+            <User size={20} />
           </Link>
-          <button className="mobile-toggle" onClick={() => setIsOpen(!isOpen)}>
+          <button className="mobile-toggle" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
@@ -78,35 +77,30 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
             className="mobile-overlay"
+            onClick={() => setIsOpen(false)}
           >
-            <div className="mobile-content">
+            <div className="mobile-content" onClick={(e) => e.stopPropagation()}>
               <ul className="mobile-nav-links">
                 {navLinks.map((link, i) => (
                   <motion.li 
                     key={link.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 }}
                   >
-                    <Link to={link.path} className="mobile-nav-link">
+                    <Link 
+                      to={link.path} 
+                      className={`mobile-nav-link ${location.pathname === link.path ? 'active' : ''}`}
+                      onClick={() => setIsOpen(false)}
+                    >
                       {link.name}
                     </Link>
                   </motion.li>
                 ))}
-                <motion.li
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 }}
-                >
-                  <Link to="/contact" className="mobile-nav-link cta">
-                    Book Now
-                  </Link>
-                </motion.li>
               </ul>
             </div>
           </motion.div>

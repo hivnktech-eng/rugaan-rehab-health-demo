@@ -116,7 +116,16 @@
 }
 
 @media (max-width: 600px) {
-  .modal-content { padding: 40px 24px; }
-  .service-selection, .form-grid { grid-template-columns: 1fr; }
-  .modal-content h2 { font-size: 2rem; }
+  .modal-overlay { padding: 10px; }
+  .booking-modal { max-height: 95vh; overflow-y: auto; }
+  .modal-content { padding: 30px 20px; }
+  .service-selection, .form-grid { grid-template-columns: 1fr; gap: 10px; }
+  .modal-content h2 { font-size: 1.8rem; margin-bottom: 20px; }
+  .modal-actions { flex-direction: column; gap: 10px; }
+  .modal-actions .btn { width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .modal-content h2 { font-size: 1.5rem; }
+  .service-btn { padding: 12px; font-size: 0.8rem; }
 }

@@ -121,6 +121,7 @@
 }
 
 @media (max-width: 992px) {
+  .services-list-modern { gap: 60px; }
   .service-modern-item, .service-modern-item.alt {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -129,4 +130,14 @@
   .service-image-box { order: 2; height: 350px; }
   .service-content-box h2 { font-size: 2rem; }
   .features-grid { grid-template-columns: 1fr; }
+  .item-footer { flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+
+@media (max-width: 480px) {
+  .service-image-box { height: 250px; }
+  .service-content-box h2 { font-size: 1.8rem; }
+}
+
+@media (max-width: 360px) {
+  .service-content-box h2 { font-size: 1.5rem; }
 }

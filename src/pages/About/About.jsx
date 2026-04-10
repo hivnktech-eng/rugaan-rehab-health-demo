@@ -25,7 +25,7 @@ const About = () => {
               Engineering <br />
               <span className="italic-text">Human Hope</span>
             </motion.h1>
-            <p className="hero-subtext">Founded in 1999, Rugaan has evolved from a local clinic into India's premier destination for neuro-robotic rehabilitation and holistic chronic care.</p>
+            <p className="hero-subtext">Founded in 1999, Rugaan has evolved from a local clinic into India's premier destination for advanced therapeutic rehabilitation and holistic chronic care.</p>
           </div>
           <div className="about-hero-visual">
             <div className="visual-circle"></div>
@@ -63,12 +63,12 @@ const About = () => {
           </div>
           <div className="story-details">
             <span className="text-accent">Our Philosophy</span>
-            <h2>Two Decades of <span>Bio-Mechanical Mastery</span></h2>
+            <h2>Two Decades of <span>Clinical Excellence</span></h2>
             <p>
               Rugaan Rehab-Health started with a singular conviction: that the human body's capacity for recovery is boundless when paired with the right science. 
             </p>
             <p>
-              We treat the body as a complex, intelligent system. Our protocols integrate robotic precision with manual osteopathy and psychological support, ensuring that recovery isn't just a clinical outcome, but a life-changing transformation.
+              We treat the body as a complex, intelligent system. Our protocols integrate clinically proven expertise with manual osteopathy and psychological support, ensuring that recovery isn't just a clinical outcome, but a life-changing transformation.
             </p>
             <div className="principles">
               <div className="principle-box">
