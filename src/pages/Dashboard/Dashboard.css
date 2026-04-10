@@ -1,0 +1,139 @@
+.dashboard-page {
+  background: var(--bg-soft);
+  min-height: 100vh;
+  padding-top: 140px;
+}
+
+.dashboard-header {
+  margin-bottom: 60px;
+}
+
+.dashboard-header h1 {
+  margin: 10px 0;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 40px;
+  align-items: start;
+}
+
+.empty-state {
+  padding: 80px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  color: var(--text-muted);
+}
+
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.booking-card {
+  padding: 30px;
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(0,0,0,0.03);
+  transition: var(--transition-smooth);
+}
+
+.booking-card:hover {
+  transform: translateX(10px);
+  background: var(--white);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--secondary);
+  background: var(--secondary-soft);
+  padding: 4px 12px;
+  border-radius: 100px;
+  position: absolute;
+  top: 20px;
+  right: 80px;
+}
+
+.booking-info h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.info-meta {
+  display: flex;
+  gap: 20px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.info-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cancel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff4d4d;
+  background: rgba(255, 77, 77, 0.05);
+  transition: var(--transition-fast);
+}
+
+.cancel-btn:hover {
+  background: #ff4d4d;
+  color: var(--white);
+}
+
+.metrics-column {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.status-card {
+  padding: 30px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.status-icon {
+  color: var(--primary);
+}
+
+.health-tip {
+  padding: 30px;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--white);
+}
+
+.health-tip p {
+  margin-top: 15px;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+@media (max-width: 992px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .booking-card { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .card-badge { position: static; margin-bottom: 10px; }
+  .cancel-btn { align-self: flex-end; }
+}

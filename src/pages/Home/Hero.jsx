@@ -1,70 +1,81 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { useClinic } from '../../context/ClinicContext';
 import heroImg from '../../assets/hero-bg.png';
 import './Hero.css';
 
 const Hero = () => {
+  const { openBooking } = useClinic();
   return (
     <section className="hero">
-      <div className="hero-container container">
-        <div className="hero-content">
-          <motion.span 
-            initial={{ opacity: 0, y: 20 }}
+      <div className="hero-grid container">
+        <div className="hero-text">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="text-accent"
+          >
+            Pioneering Human Recovery
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="hero-badge"
           >
-            India's Premier Rehab Center
-          </motion.span>
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-          >
-            Empowering Your Journey to <span className="highlight">Better Health</span>
+            Movement is <br />
+            <span className="italic-text">Independence</span>
           </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 30 }}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="hero-desc"
+          >
+            Rugaan Rehab-Health combines robotic precision with biological wisdom. We don't just treat symptoms; we rebuild freedom through science and soul.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
+            className="hero-cta-group"
           >
-            At Rugaan, we blend advanced technology with compassionate care to help you reclaim your mobility and strength. Your recovery is our commitment.
-          </motion.p>
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 }}
-            className="hero-btns"
-          >
-            <button className="btn btn-primary btn-lg">
-              Book Appointment <ArrowRight size={18} />
+            <button className="btn btn-primary" onClick={() => openBooking()}>
+              Start Journey <ArrowUpRight size={18} />
             </button>
-            <button className="btn btn-video">
-              <span className="play-icon"><Play size={20} fill="currentColor" /></span>
-              See How We Work
-            </button>
+            <div className="client-proof">
+              <div className="client-avatars">
+                <div className="avatar">A</div>
+                <div className="avatar">R</div>
+                <div className="avatar">V</div>
+                <div className="avatar-plus">+</div>
+              </div>
+              <span>15k+ Recovered</span>
+            </div>
           </motion.div>
         </div>
 
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
+        <motion.div
+          initial={{ opacity: 0, scale: 1.1 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="hero-image-wrapper"
+          transition={{ duration: 1.5, ease: "easeOut" }}
+          className="hero-visual"
         >
-          <img src={heroImg} alt="Rugaan Rehab Clinic" className="hero-img" />
-          <div className="hero-stats glass">
-            <div className="stat-item">
-              <span className="stat-num">15k+</span>
-              <span className="stat-label">Patients Healed</span>
-            </div>
-            <div className="stat-divider"></div>
-            <div className="stat-item">
-              <span className="stat-num">50+</span>
-              <span className="stat-label">Expert Doctors</span>
-            </div>
+          <div className="visual-container">
+            <img src={heroImg} alt="Rugaan Clinic" className="hero-main-img" />
+            <motion.div 
+              animate={{ y: [0, -15, 0] }}
+              transition={{ duration: 4, repeat: Infinity }}
+              className="floating-card glass"
+            >
+              <div className="card-dot"></div>
+              <div>
+                <h4>AI Diagnostics</h4>
+                <p>99.2% Precision</p>
+              </div>
+            </motion.div>
           </div>
+          <div className="hero-bg-text">RUGAAN</div>
         </motion.div>
       </div>
     </section>

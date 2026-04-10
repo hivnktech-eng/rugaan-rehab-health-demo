@@ -1,76 +1,103 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, ChevronRight } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Activity, Brain, Shield } from 'lucide-react';
+import { useClinic } from '../../context/ClinicContext';
 import physioImg from '../../assets/physiotherapy.png';
 import wellnessImg from '../../assets/wellness.png';
+import docImg from '../../assets/consultation.png';
 import './Services.css';
 
 const servicesDetail = [
   {
-    title: "Physiotherapy & Pain Management",
+    title: "Neuro Rehabilitation",
+    image: docImg,
+    description: "Our comprehensive neuro-rehab program uses cutting-edge neuroplasticity research to restore function after stroke, SCI, or TBI.",
+    features: ["Neuro-Developmental Treatment", "Gait & Balance Training", "Cognitive Restoration", "Mirror Therapy"],
+    price: "₹1,200/session",
+    icon: <Brain />
+  },
+  {
+    title: "Sports Science & Performance",
     image: physioImg,
-    description: "Our core expertise lies in treating chronic pain and physical disabilities through scientifically proven methods.",
-    features: ["Ultrasound Therapy", "TENS & IFT", "Manual Therapy", "Kinesiology Taping"],
-    price: "₹800 - ₹1,500 per session"
+    description: "Elite athlete recovery and performance optimization using biomechanical analysis and rapid recovery protocols.",
+    features: ["Biomechanical Screening", "Injury Prevention", "Strength Conditioning", "Dry Needling"],
+    price: "₹1,500/session",
+    icon: <Activity />
   },
   {
-    title: "Neurological Rehabilitation",
-    image: null, // Placeholder or use another generated if available
-    description: "Intensive rehabilitation programs for recovery from neurological incidents.",
-    features: ["Stroke Recovery", "Spinal Cord Injury", "Parkinson's Care", "Balance Training"],
-    price: "₹1,200 - ₹2,500 per session"
-  },
-  {
-    title: "Wellness & Holistic Health",
+    title: "Advanced Pain Management",
     image: wellnessImg,
-    description: "Integrating traditional yoga and modern research for mental and physical well-being.",
-    features: ["Yoga Therapy", "Meditation Sessions", "Nutritional Counseling", "Stress Management"],
-    price: "₹500 - ₹1,000 per session"
+    description: "Non-invasive pain solution targeting the root cause through advanced modalities and manual therapy.",
+    features: ["Laser Therapy (LLLT)", "Manual Osteopathy", "Trigger Point Therapy", "Postural Alignment"],
+    price: "₹900/session",
+    icon: <Shield />
   }
 ];
 
 const Services = () => {
+  const { openBooking } = useClinic();
+
   return (
     <div className="services-page">
-      <section className="page-header">
+      <section className="page-header section-padding">
         <div className="container">
-          <motion.h1 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
+            className="text-accent center"
           >
-            Our Specialist <span>Services</span>
+            Specialized Care
+          </motion.div>
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="center"
+          >
+            Medical <span className="italic-text">Expertise</span>
           </motion.h1>
-          <p>We provide a wide range of rehabilitation and wellness services tailored to your specific needs.</p>
+          <p className="center-desc">We bridge the gap between traditional medicine and holistic recovery through science-backed protocols.</p>
         </div>
       </section>
 
-      <section className="services-list section-padding">
+      <section className="services-list-modern section-padding">
         <div className="container">
           {servicesDetail.map((service, index) => (
             <motion.div 
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
+              key={service.title}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className={`service-detail-card ${index % 2 !== 0 ? 'reverse' : ''}`}
+              className={`service-modern-item ${index % 2 !== 0 ? 'alt' : ''}`}
             >
-              {service.image && (
-                <div className="service-image">
-                  <img src={service.image} alt={service.title} />
-                </div>
-              )}
-              <div className="service-info">
+              <div className="service-content-box">
+                <div className="item-icon">{service.icon}</div>
                 <h2>{service.title}</h2>
-                <p>{service.description}</p>
-                <ul className="feature-list">
-                  {service.features.map((f, i) => (
-                    <li key={i}><CheckCircle2 size={18} color="#73937E" /> {f}</li>
+                <p className="service-desc">{service.description}</p>
+                <div className="features-grid">
+                  {service.features.map(f => (
+                    <div key={f} className="feature-item">
+                      <CheckCircle2 size={16} className="check-icon" />
+                      <span>{f}</span>
+                    </div>
                   ))}
-                </ul>
-                <div className="service-meta">
-                  <span className="price-tag">{service.price}</span>
-                  <button className="btn btn-primary">Book Consultation <ChevronRight size={18} /></button>
                 </div>
+                <div className="item-footer">
+                  <div className="price-box">
+                    <span className="price-label">Starting from</span>
+                    <span className="price-value">{service.price}</span>
+                  </div>
+                  <button 
+                    className="btn btn-primary" 
+                    onClick={() => openBooking(service.title)}
+                  >
+                    Reserve Session
+                  </button>
+                </div>
+              </div>
+              <div className="service-image-box">
+                <div className="image-overlay"></div>
+                <img src={service.image} alt={service.title} className="modern-img" />
               </div>
             </motion.div>
           ))}

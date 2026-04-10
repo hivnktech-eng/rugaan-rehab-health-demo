@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, Send, MessageSquare } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, MessageSquare, Clock } from 'lucide-react';
+import { useClinic } from '../../context/ClinicContext';
 import './Contact.css';
 
 const Contact = () => {
+  const { addInquiry } = useClinic();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    service: 'physiotherapy',
+    service: 'Neuro Rehab',
     message: ''
   });
 
@@ -16,137 +18,156 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    addInquiry(formData);
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
   };
+
+  const contactOptions = [
+    {
+      icon: <Phone size={24} />,
+      title: "Tele-Consultation",
+      detail: "+91 98765 43210",
+      sub: "Mon-Sat, 9AM-8PM"
+    },
+    {
+      icon: <Mail size={24} />,
+      title: "Electronic Mail",
+      detail: "care@rugaan.in",
+      sub: "24/7 Response"
+    },
+    {
+      icon: <MapPin size={24} />,
+      title: "Center of Excellence",
+      detail: "12 Residency Rd, Bengaluru",
+      sub: "Flagship Facility"
+    }
+  ];
 
   return (
     <div className="contact-page">
-      <section className="page-header">
+      <section className="page-header section-padding">
         <div className="container">
-          <motion.h1 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
+            className="text-accent center"
           >
-            Get In <span>Touch</span>
+            Connect With Us
+          </motion.div>
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="center"
+          >
+            Start Your <span className="italic-text">Journey</span>
           </motion.h1>
-          <p>Have questions? Our team is here to help you start your journey to better health.</p>
+          <p className="center-desc">Our specialists are ready to discuss your recovery blueprint. Reach out through any channel below.</p>
         </div>
       </section>
 
       <section className="contact-main section-padding">
         <div className="container contact-grid">
-          <div className="contact-info-cards">
-            <div className="contact-card">
-              <Phone className="icon" size={24} />
-              <div>
-                <h3>Call Us</h3>
-                <p>+91 98765 43210</p>
-                <p>+91 80 1234 5678</p>
-              </div>
-            </div>
-            <div className="contact-card">
-              <Mail className="icon" size={24} />
-              <div>
-                <h3>Email Us</h3>
-                <p>hello@rugaanrehab.in</p>
-                <p>support@rugaan.in</p>
-              </div>
-            </div>
-            <div className="contact-card">
-              <MapPin className="icon" size={24} />
-              <div>
-                <h3>Visit Us</h3>
-                <p>12, Residency Road, Shanthala Nagar, Ashok Nagar, Bengaluru, Karnataka 560025</p>
-              </div>
-            </div>
+          <div className="contact-details">
+            {contactOptions.map((opt, i) => (
+              <motion.div 
+                key={opt.title}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className="contact-info-block"
+              >
+                <div className="info-icon">{opt.icon}</div>
+                <div className="info-text">
+                  <h3>{opt.title}</h3>
+                  <p className="detail-val">{opt.detail}</p>
+                  <p className="sub-val">{opt.sub}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
 
-          <div className="contact-form-wrapper glass">
+          <div className="contact-form-container glass">
             {submitted ? (
               <motion.div 
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="success-message"
+                className="success-state"
               >
-                <div className="success-icon"><Send size={48} /></div>
-                <h2>Message Sent!</h2>
-                <p>Thank you for reaching out. A specialist will call you back within 24 hours.</p>
-                <button className="btn btn-primary" onClick={() => setSubmitted(false)}>Send Another Message</button>
+                <div className="pulse-circle"><Send size={40} /></div>
+                <h2>Inquiry Received</h2>
+                <p>We've logged your request. A rehabilitation specialist will review your details and contact you shortly.</p>
+                <button className="btn btn-outline" onClick={() => setSubmitted(false)}>Send Again</button>
               </motion.div>
             ) : (
-              <form className="contact-form" onSubmit={handleSubmit}>
-                <h2>Send a <span>Message</span></h2>
+              <form className="modern-form" onSubmit={handleSubmit}>
+                <div className="form-head">
+                  <h3>Send a Message</h3>
+                  <div className="head-line"></div>
+                </div>
+                
                 <div className="form-group">
-                  <label>Full Name</label>
+                  <label>Patient Name</label>
                   <input 
                     type="text" 
-                    placeholder="e.g. Rahul Sharma" 
                     required 
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    placeholder="Full name"
                   />
                 </div>
+
                 <div className="form-row">
                   <div className="form-group">
                     <label>Email Address</label>
                     <input 
                       type="email" 
-                      placeholder="rahul@example.com" 
                       required 
                       value={formData.email}
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
+                      placeholder="email@domain.com"
                     />
                   </div>
                   <div className="form-group">
-                    <label>Phone Number</label>
+                    <label>Contact Number</label>
                     <input 
                       type="tel" 
-                      placeholder="+91 00000 00000" 
                       required 
                       value={formData.phone}
                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                      placeholder="+91"
                     />
                   </div>
                 </div>
+
                 <div className="form-group">
-                  <label>Desired Service</label>
+                  <label>Area of Interest</label>
                   <select 
                     value={formData.service}
                     onChange={(e) => setFormData({...formData, service: e.target.value})}
                   >
-                    <option value="physiotherapy">Physiotherapy</option>
-                    <option value="neuro-rehab">Neuro Rehab</option>
-                    <option value="sports-injury">Sports Injury</option>
-                    <option value="geriatric">Geriatric Care</option>
-                    <option value="wellness">Wellness & Yoga</option>
+                    <option>Neuro Rehab</option>
+                    <option>Sports Science</option>
+                    <option>Pain Management</option>
+                    <option>Geriatric Care</option>
                   </select>
                 </div>
+
                 <div className="form-group">
-                  <label>Your Message</label>
+                  <label>Additional Notes</label>
                   <textarea 
-                    rows="5" 
-                    placeholder="How can we help you?"
+                    rows="4" 
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    placeholder="Briefly describe the condition..."
                   ></textarea>
                 </div>
-                <button type="submit" className="btn btn-primary btn-lg">
-                  Send Message <Send size={18} />
+
+                <button type="submit" className="btn btn-primary">
+                  Transmit Message <Send size={16} />
                 </button>
               </form>
             )}
-          </div>
-        </div>
-      </section>
-
-      <section className="location-map">
-        {/* Placeholder for Map - using a styled div to simulate a premium map look */}
-        <div className="map-placeholder">
-          <div className="map-info glass">
-            <h3>Our Bengaluru HQ</h3>
-            <p>12, Residency Road, Ashok Nagar</p>
-            <button className="btn btn-outline btn-sm">Get Directions</button>
           </div>
         </div>
       </section>

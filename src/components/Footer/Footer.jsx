@@ -10,67 +10,54 @@ const Footer = () => {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" className="logo">
-              <HeartPulse className="logo-icon" size={32} />
+              <div className="logo-orb"><HeartPulse size={20} /></div>
               <div className="logo-text">
                 <span className="brand-name">Rugaan</span>
-                <span className="brand-sub">Rehab-Health</span>
               </div>
             </Link>
-            <p className="footer-desc">
-              Pioneering advanced rehabilitation and holistic health services in India. 
-              Restoring movement, enhancing life.
+            <p className="footer-tagline">
+              Re-engineering the future of rehabilitation through neuro-science and robotic precision.
             </p>
-            <div className="social-links">
-              <a href="#"><Camera size={20} /></a>
-              <a href="#"><MessageCircle size={20} /></a>
-              <a href="#"><Send size={20} /></a>
+            <div className="social-links-modern">
+              <a href="#"><Camera size={18} /></a>
+              <a href="#"><MessageCircle size={18} /></a>
+              <a href="#"><Send size={18} /></a>
             </div>
           </div>
 
-          <div className="footer-links">
-            <h4>Quick Links</h4>
-            <ul>
-              <li><Link to="/">Home</Link></li>
-              <li><Link to="/about">About Us</Link></li>
-              <li><Link to="/services">Services</Link></li>
-              <li><Link to="/gallery">Gallery</Link></li>
-              <li><Link to="/contact">Contact</Link></li>
-            </ul>
-          </div>
-
-          <div className="footer-links">
-            <h4>Services</h4>
-            <ul>
-              <li><a href="#">Physiotherapy</a></li>
-              <li><a href="#">Neuro Rehabilitation</a></li>
-              <li><a href="#">Sports Injury Clinic</a></li>
-              <li><a href="#">Geriatric Care</a></li>
-              <li><a href="#">Yoga & Wellness</a></li>
-            </ul>
-          </div>
-
-          <div className="footer-contact">
-            <h4>Get In Touch</h4>
-            <div className="contact-item">
-              <MapPin size={20} className="contact-icon" />
-              <span>12, Residency Road, Shanthala Nagar, Ashok Nagar, Bengaluru, Karnataka 560025</span>
+          <div className="footer-links-group">
+            <div className="footer-col">
+              <h4>Specialties</h4>
+              <ul>
+                <li><Link to="/services">Neuro Rehab</Link></li>
+                <li><Link to="/services">Sports Science</Link></li>
+                <li><Link to="/services">Pain Management</Link></li>
+              </ul>
             </div>
-            <div className="contact-item">
-              <Phone size={20} className="contact-icon" />
-              <span>+91 98765 43210</span>
+            <div className="footer-col">
+              <h4>Center</h4>
+              <ul>
+                <li><Link to="/about">Our Story</Link></li>
+                <li><Link to="/gallery">The Sanctuary</Link></li>
+                <li><Link to="/dashboard">Member Portal</Link></li>
+              </ul>
             </div>
-            <div className="contact-item">
-              <Mail size={20} className="contact-icon" />
-              <span>hello@rugaanrehab.in</span>
+            <div className="footer-col contact-col">
+              <h4>Bengaluru HQ</h4>
+              <ul>
+                <li><MapPin size={14} /> 12 Residency Rd, Ashok Nagar</li>
+                <li><Phone size={14} /> +91 98765 43210</li>
+                <li><Mail size={14} /> care@rugaan.in</li>
+              </ul>
             </div>
           </div>
         </div>
-
+        
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} Rugaan Rehab-Health. All Rights Reserved.</p>
-          <div className="footer-legal">
+          <p>&copy; {new Date().getFullYear()} Rugaan Rehab-Health. Excellence in Recovery.</p>
+          <div className="footer-bottom-links">
             <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
+            <a href="#">Patient Rights</a>
           </div>
         </div>
       </div>

@@ -1,10 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { ClinicProvider } from './context/ClinicContext.jsx'
 import './index.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <ClinicProvider>
+      <App />
+    </ClinicProvider>
   </StrictMode>,
 )
