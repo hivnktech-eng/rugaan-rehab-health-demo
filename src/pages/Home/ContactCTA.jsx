@@ -1,9 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, Calendar } from 'lucide-react';
+import { useClinic } from '../../context/ClinicContext';
 import './ContactCTA.css';
 
 const ContactCTA = () => {
+  const { openBooking } = useClinic();
+
   return (
     <section className="contact-cta">
       <div className="container">
@@ -17,7 +20,10 @@ const ContactCTA = () => {
             <h2>Ready to Start Your <span>Recovery?</span></h2>
             <p>Speak with our specialists today and take the first step towards a pain-free life.</p>
             <div className="cta-actions">
-              <button className="btn btn-primary btn-lg">
+              <button 
+                className="btn btn-primary btn-lg"
+                onClick={() => openBooking()}
+              >
                 <Calendar size={20} /> Book Now
               </button>
               <div className="cta-info">
