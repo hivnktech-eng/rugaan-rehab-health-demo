@@ -1,40 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
+import { testimonials } from '../../data/siteData';
 import './Testimonials.css';
-
-const reviews = [
-  {
-    name: 'Rajesh Kumar',
-    location: 'Bengaluru',
-    text: "The physiotherapy team at Rugaan is world-class. I recovered from my ACL surgery much faster than expected. Highly recommended!",
-    stars: 5
-  },
-  {
-    name: 'Anjali Sharma',
-    location: 'Mumbai',
-    text: "My father's post-stroke recovery journey was made possible by the compassionate care and advanced neuro-rehab techniques at Rugaan.",
-    stars: 5
-  },
-  {
-    name: 'Vikram Singh',
-    location: 'Delhi',
-    text: "Minimalist atmosphere and highly professional staff. The sports injury clinic helped me get back to the field within 3 months.",
-    stars: 5
-  }
-];
 
 const Testimonials = () => {
   return (
-    <section className="testimonials section-padding bg-surface">
+    <section className="testimonials section-padding" id="testimonials">
       <div className="container">
         <div className="section-header text-center">
-          <span className="section-subtitle">Real Stories</span>
-          <h2>Patient <span>Testimonials</span></h2>
+          <span className="text-accent">Real Stories</span>
+          <h2>What <span className="italic-text">Families</span> Say</h2>
         </div>
 
         <div className="testimonials-grid">
-          {reviews.map((review, index) => (
+          {testimonials.map((review, index) => (
             <motion.div 
               key={index}
               initial={{ opacity: 0, y: 20 }}
@@ -51,7 +31,7 @@ const Testimonials = () => {
               <div className="testimonial-footer">
                 <div className="user-info">
                   <h4>{review.name}</h4>
-                  <span>{review.location}</span>
+                  <span>{review.relation}</span>
                 </div>
               </div>
             </motion.div>

@@ -2,13 +2,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useClinic } from '../../context/ClinicContext';
+import { siteInfo, founder, stats } from '../../data/siteData';
 import heroImg from '../../assets/hero-bg.png';
 import './Hero.css';
 
 const Hero = () => {
   const { openBooking } = useClinic();
   return (
-    <section className="hero-classic">
+    <section className="hero-classic" id="hero">
       <div className="container hero-split-grid">
         <div className="hero-main-text">
           <motion.div
@@ -16,7 +17,7 @@ const Hero = () => {
             animate={{ opacity: 1, x: 0 }}
             className="text-accent"
           >
-            Clinical Excellence Since 1999
+            Multidisciplinary Rehabilitation Center
           </motion.div>
           
           <motion.h1
@@ -24,8 +25,8 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
           >
-            Restoring Movement, <br />
-            <span className="italic-text">Renewing Hope</span>
+            Nurturing Growth, <br />
+            <span className="italic-text">Empowering Potential</span>
           </motion.h1>
           
           <motion.p
@@ -34,7 +35,7 @@ const Hero = () => {
             transition={{ delay: 0.4 }}
             className="hero-subtitle"
           >
-            India's premier destination for neuro-rehabilitation and holistic recovery. We combine world-class expertise with compassionate care to help you reclaim your independence.
+            {siteInfo.description} Led by <strong>{founder.name}</strong>, {founder.title}.
           </motion.p>
           
           <motion.div
@@ -46,10 +47,28 @@ const Hero = () => {
             <button className="btn btn-primary" onClick={() => openBooking()}>
               Book Consultation <ArrowUpRight size={18} />
             </button>
-            <div className="heritage-stat">
-              <div className="stat-number">150k+</div>
-              <div className="stat-label">Patients Recovered</div>
-            </div>
+            <a 
+              href={`https://wa.me/${siteInfo.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+            >
+              WhatsApp Us
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8 }}
+            className="hero-stats-row"
+          >
+            {stats.map((stat, i) => (
+              <div key={i} className="hero-stat-item">
+                <div className="stat-number">{stat.value}</div>
+                <div className="stat-label">{stat.label}</div>
+              </div>
+            ))}
           </motion.div>
         </div>
 
@@ -60,11 +79,11 @@ const Hero = () => {
           className="hero-featured-visual"
         >
           <div className="image-frame-luxury">
-            <img src={heroImg} alt="Rugaan Recovery Center" className="hero-primary-img" />
+            <img src={heroImg} alt="Rugaan Healthcare — Therapy Center" className="hero-primary-img" />
             <div className="frame-border-accent"></div>
             <div className="legacy-badge glass">
-              <strong>Quality Care</strong>
-              <span>ISO 9001 Certified</span>
+              <strong>Doctor-Led Care</strong>
+              <span>Evidence-Based Approach</span>
             </div>
           </div>
         </motion.div>

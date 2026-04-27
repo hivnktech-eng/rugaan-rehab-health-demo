@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import Hero from './Hero';
 import AboutPreview from './AboutPreview';
 import ServicesPreview from './ServicesPreview';
+import AgeGroups from './AgeGroups';
 import Process from './Process';
 import Testimonials from './Testimonials';
 import ContactCTA from './ContactCTA';
@@ -20,6 +21,7 @@ const Home = () => {
       <Hero />
       <AboutPreview />
       <ServicesPreview />
+      <AgeGroups />
       <Process />
       <Testimonials />
       <FAQ />

@@ -7,18 +7,18 @@
 }
 
 .faq-item {
-  background: var(--bg-surface);
-  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
-  transition: var(--transition);
+  transition: var(--transition-smooth);
   border: 1px solid transparent;
 }
 
 .faq-item.active {
   background: var(--white);
-  border-color: var(--secondary-light);
-  box-shadow: var(--shadow-sm);
+  border-color: var(--secondary-soft);
+  box-shadow: var(--shadow-premium);
 }
 
 .faq-question {
@@ -30,7 +30,7 @@
 
 .faq-question h3 {
   font-family: 'Outfit', sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 600;
   margin: 0;
   color: var(--text-main);
@@ -44,4 +44,10 @@
   color: var(--text-muted);
   line-height: 1.6;
   margin: 0;
+}
+
+@media (max-width: 768px) {
+  .faq-question { padding: 20px 20px; }
+  .faq-answer { padding: 0 20px 20px; }
+  .faq-question h3 { font-size: 1rem; }
 }

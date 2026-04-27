@@ -3,18 +3,21 @@
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 1000;
+  z-index: 10000;
   padding: 25px 0;
   transition: var(--transition-smooth);
 }
 
-.navbar.scrolled,
-.navbar.nav-open {
+.navbar.scrolled {
   padding: 15px 0;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.navbar.nav-open {
+  padding: 15px 0;
 }
 
 .navbar-container {
@@ -25,7 +28,7 @@
   justify-content: space-between;
   align-items: center;
   position: relative;
-  z-index: 1100;
+  z-index: 12000;
 }
 
 .logo {
@@ -55,7 +58,7 @@
 
 .nav-main {
   display: flex;
-  gap: 40px;
+  gap: 32px;
 }
 
 .nav-link {
@@ -65,6 +68,23 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--text-muted);
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
 }
 
 .nav-link:hover, .nav-link.active {
@@ -74,7 +94,48 @@
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
+}
+
+.nav-profile-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  transition: var(--transition-fast);
+}
+
+.nav-profile-link:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.nav-book-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.nav-book-btn:hover {
+  background: #0D4E62;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
 }
 
 .mobile-toggle {
@@ -85,38 +146,88 @@
   border-radius: var(--radius-md);
   justify-content: center;
   align-items: center;
+  border: none;
+  cursor: pointer;
 }
 
 .mobile-overlay {
   position: fixed;
-  inset: 0;
-  z-index: 1000;
-  padding: 120px 40px;
-  background: var(--bg-main);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 11000;
+  padding: 120px 24px 40px;
+  background: #ffffff;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(10, 61, 76, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(95, 122, 104, 0.05) 0px, transparent 50%);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.mobile-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
 }
 
 .mobile-nav-links {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 0;
   list-style: none;
   padding: 0;
+  flex: 1;
 }
 
 .mobile-nav-link {
   font-family: 'Playfair Display', serif;
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: 700;
   color: var(--primary);
+  transition: var(--transition-fast);
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.mobile-nav-link.active {
+  color: var(--accent);
+}
+
+.mobile-book-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.mobile-dashboard-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  margin-top: 8px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+  transition: var(--transition-fast);
+}
+
+.mobile-dashboard-link:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 1100px) {
   .nav-main { display: none; }
+  .nav-book-btn { display: none; }
   .mobile-toggle { display: flex; }
 }
 
 @media (max-width: 768px) {
   .navbar-container { padding: 0 24px; }
   .brand-name { font-size: 1.3rem; }
+  .mobile-nav-link { font-size: 1.5rem; }
 }
-

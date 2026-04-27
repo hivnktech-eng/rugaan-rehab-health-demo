@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { founder, siteInfo, stats } from '../../data/siteData';
 import consultImg from '../../assets/consultation.png';
 import heroImg from '../../assets/hero-bg.png';
 import './About.css';
@@ -15,21 +16,23 @@ const About = () => {
               animate={{ opacity: 1, x: 0 }}
               className="text-accent"
             >
-              The Rugaan Legacy
+              About Rugaan Healthcare
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              Engineering <br />
-              <span className="italic-text">Human Hope</span>
+              Empowering Lives <br />
+              <span className="italic-text">Through Therapy</span>
             </motion.h1>
-            <p className="hero-subtext">Founded in 1999, Rugaan has evolved from a local clinic into India's premier destination for advanced therapeutic rehabilitation and holistic chronic care.</p>
+            <p className="hero-subtext">
+              {siteInfo.description}
+            </p>
           </div>
           <div className="about-hero-visual">
             <div className="visual-circle"></div>
-            <img src={heroImg} alt="Rugaan Facility" className="about-hero-img" />
+            <img src={heroImg} alt="Rugaan Healthcare Therapy Center" className="about-hero-img" />
           </div>
         </div>
       </section>
@@ -37,47 +40,80 @@ const About = () => {
       <section className="about-stats">
         <div className="container">
           <div className="stats-grid glass">
-            <div className="stat-item">
-              <h2>25+</h2>
-              <p>Years of Healing</p>
-            </div>
-            <div className="stat-divider"></div>
-            <div className="stat-item">
-              <h2>150k+</h2>
-              <p>Recovered Patients</p>
-            </div>
-            <div className="stat-divider"></div>
-            <div className="stat-item">
-              <h2>42+</h2>
-              <p>Specialists</p>
-            </div>
+            {stats.map((stat, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <div className="stat-divider"></div>}
+                <div className="stat-item">
+                  <h2>{stat.value}</h2>
+                  <p>{stat.label}</p>
+                </div>
+              </React.Fragment>
+            ))}
           </div>
+        </div>
+      </section>
+
+      <section className="founder-section section-padding">
+        <div className="container founder-grid">
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="founder-image"
+          >
+            <img src={consultImg} alt={founder.name} className="founder-img" />
+            <div className="founder-name-badge glass">
+              <strong>{founder.name}</strong>
+              <span>{founder.credentials}</span>
+            </div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="founder-details"
+          >
+            <span className="text-accent">Our Founder</span>
+            <h2>{founder.name}</h2>
+            <p className="founder-title">{founder.title}</p>
+            <p className="founder-bio">{founder.shortBio}</p>
+            <blockquote className="founder-quote">
+              "{founder.philosophy}"
+            </blockquote>
+          </motion.div>
         </div>
       </section>
 
       <section className="about-narrative section-padding">
         <div className="container story-grid-modern">
-          <div className="story-media">
-            <img src={consultImg} alt="Specialists at work" className="story-img" />
-            <div className="story-overlay-text">Est. 1999</div>
-          </div>
           <div className="story-details">
             <span className="text-accent">Our Philosophy</span>
-            <h2>Two Decades of <span>Clinical Excellence</span></h2>
+            <h2>Growth-Oriented, <span>Not Deficit-Based</span></h2>
             <p>
-              Rugaan Rehab-Health started with a singular conviction: that the human body's capacity for recovery is boundless when paired with the right science. 
+              At Rugaan, we believe every individual has inherent potential. Our approach is centered on
+              nurturing strengths, building abilities, and supporting families — because rehabilitation
+              should be about growth, not just treatment.
             </p>
             <p>
-              We treat the body as a complex, intelligent system. Our protocols integrate clinically proven expertise with manual osteopathy and psychological support, ensuring that recovery isn't just a clinical outcome, but a life-changing transformation.
+              We combine evidence-based therapy methods with a warm, supportive environment where
+              children and adults feel safe, motivated, and empowered to reach their fullest potential.
             </p>
             <div className="principles">
               <div className="principle-box">
-                <h4>Transparency</h4>
-                <p>No hidden costs, just honest recovery paths.</p>
+                <h4>Growth-Oriented</h4>
+                <p>We focus on enhancing abilities and building confidence, not labeling limitations.</p>
               </div>
               <div className="principle-box">
-                <h4>Innovation</h4>
-                <p>We adopt FDA-approved tech years before it goes mainstream.</p>
+                <h4>Evidence-Based</h4>
+                <p>All our therapy protocols are research-backed and led by qualified professionals.</p>
+              </div>
+              <div className="principle-box">
+                <h4>Family-Centered</h4>
+                <p>We involve families as active partners in every step of the therapeutic journey.</p>
+              </div>
+              <div className="principle-box">
+                <h4>Holistic Care</h4>
+                <p>Addressing physical, emotional, cognitive, and social needs for complete well-being.</p>
               </div>
             </div>
           </div>

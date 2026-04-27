@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { HeartPulse, Camera, MessageCircle, Send, Mail, Phone, MapPin } from 'lucide-react';
+import { HeartPulse, Camera, MessageCircle, Mail, Phone, MapPin } from 'lucide-react';
+import { siteInfo, serviceNames, navLinks } from '../../data/siteData';
 import './Footer.css';
 
 const Footer = () => {
@@ -16,48 +17,54 @@ const Footer = () => {
               </div>
             </Link>
             <p className="footer-tagline">
-              Re-engineering the future of rehabilitation through neuro-science and robotic precision.
+              {siteInfo.description}
             </p>
             <div className="social-links-modern">
-              <a href="#"><Camera size={18} /></a>
-              <a href="#"><MessageCircle size={18} /></a>
-              <a href="#"><Send size={18} /></a>
+              <a href={siteInfo.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <Camera size={18} />
+              </a>
+              <a href={siteInfo.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <MessageCircle size={18} />
+              </a>
+              <a href={`https://wa.me/${siteInfo.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <Phone size={18} />
+              </a>
             </div>
           </div>
 
           <div className="footer-links-group">
             <div className="footer-col">
-              <h4>Specialties</h4>
+              <h4>Quick Links</h4>
               <ul>
-                <li><Link to="/services">Neuro Rehab</Link></li>
-                <li><Link to="/services">Sports Science</Link></li>
-                <li><Link to="/services">Pain Management</Link></li>
+                {navLinks.map(link => (
+                  <li key={link.name}><Link to={link.path}>{link.name}</Link></li>
+                ))}
               </ul>
             </div>
             <div className="footer-col">
-              <h4>Center</h4>
+              <h4>Our Services</h4>
               <ul>
-                <li><Link to="/about">Our Story</Link></li>
-                <li><Link to="/gallery">The Sanctuary</Link></li>
-                <li><Link to="/dashboard">Member Portal</Link></li>
+                {serviceNames.slice(0, 5).map(name => (
+                  <li key={name}><Link to="/services">{name}</Link></li>
+                ))}
               </ul>
             </div>
             <div className="footer-col contact-col">
-              <h4>Bengaluru HQ</h4>
+              <h4>Get In Touch</h4>
               <ul>
-                <li><MapPin size={14} /> 12 Residency Rd, Ashok Nagar</li>
-                <li><Phone size={14} /> +91 98765 43210</li>
-                <li><Mail size={14} /> care@rugaan.in</li>
+                <li><MapPin size={14} /> {siteInfo.address}</li>
+                <li><Phone size={14} /> {siteInfo.phone}</li>
+                <li><Mail size={14} /> {siteInfo.email}</li>
               </ul>
             </div>
           </div>
         </div>
         
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} Rugaan Rehab-Health. Excellence in Recovery.</p>
+          <p>&copy; {new Date().getFullYear()} {siteInfo.name}. All rights reserved.</p>
           <div className="footer-bottom-links">
             <a href="#">Privacy Policy</a>
-            <a href="#">Patient Rights</a>
+            <a href="#">Terms of Service</a>
           </div>
         </div>
       </div>

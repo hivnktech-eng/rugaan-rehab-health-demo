@@ -1,0 +1,95 @@
+.age-groups {
+  background: var(--bg-soft);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-header {
+  margin-bottom: 60px;
+}
+
+.age-intro {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 12px auto 0;
+}
+
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.age-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 32px 20px;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: var(--transition-smooth);
+}
+
+.age-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(0,0,0,0.08);
+}
+
+.age-icon-circle {
+  width: 56px;
+  height: 56px;
+  background: var(--secondary-soft);
+  color: var(--secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  transition: var(--transition-smooth);
+}
+
+.age-card:hover .age-icon-circle {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.age-card h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.age-range {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.age-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .age-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .age-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .age-card { padding: 24px 16px; }
+}
+
+@media (max-width: 480px) {
+  .age-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .age-card h3 { font-size: 1rem; }
+}

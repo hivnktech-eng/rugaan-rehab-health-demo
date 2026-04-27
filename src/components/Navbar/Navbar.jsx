@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, HeartPulse, User } from 'lucide-react';
+import { Menu, X, HeartPulse, Calendar, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useClinic } from '../../context/ClinicContext';
+import { navLinks } from '../../data/siteData';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -33,13 +34,6 @@ const Navbar = () => {
     window.scrollTo(0, 0);
   }, [location]);
 
-  const navLinks = [
-    { name: 'Recovery', path: '/' },
-    { name: 'Specialties', path: '/services' },
-    { name: 'Our Story', path: '/about' },
-    { name: 'The Center', path: '/gallery' },
-  ];
-
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''} ${isOpen ? 'nav-open' : ''}`}>
       <div className="navbar-container">
@@ -64,9 +58,17 @@ const Navbar = () => {
         </div>
 
         <div className="nav-actions">
-          <Link to="/dashboard" className="dashboard-link">
+          <Link to="/dashboard" className="nav-profile-link" title="My Appointments">
             <User size={20} />
           </Link>
+          <button 
+            className="nav-book-btn" 
+            onClick={() => openBooking()}
+            id="nav-book-now"
+          >
+            <Calendar size={16} />
+            <span>Book Now</span>
+          </button>
           <button className="mobile-toggle" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -90,7 +92,7 @@ const Navbar = () => {
                     key={link.name}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
+                    transition={{ delay: i * 0.08 }}
                   >
                     <Link 
                       to={link.path} 
@@ -102,6 +104,19 @@ const Navbar = () => {
                   </motion.li>
                 ))}
               </ul>
+              <Link 
+                to="/dashboard" 
+                className="mobile-dashboard-link"
+                onClick={() => setIsOpen(false)}
+              >
+                <User size={20} /> My Appointments
+              </Link>
+              <button 
+                className="mobile-book-btn btn btn-primary"
+                onClick={() => { setIsOpen(false); openBooking(); }}
+              >
+                <Calendar size={18} /> Book Appointment
+              </button>
             </div>
           </motion.div>
         )}

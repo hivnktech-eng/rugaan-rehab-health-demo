@@ -162,6 +162,48 @@ a { text-decoration: none; color: inherit; transition: var(--transition-fast); }
   overflow: hidden;
 }
 
+/* Shared Section Styles */
+.text-center { text-align: center; }
+
+.section-header {
+  margin-bottom: 60px;
+}
+
+.section-subtitle {
+  color: var(--secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.asymmetric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.page-header {
+  background: var(--bg-soft);
+  padding-top: 180px;
+  text-align: center;
+}
+
+.hero-subtext {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-top: 16px;
+  max-width: 560px;
+}
+
+.bg-surface {
+  background: var(--bg-soft);
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg-soft); }

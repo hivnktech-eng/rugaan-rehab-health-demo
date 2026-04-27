@@ -3,56 +3,87 @@
 }
 
 .services-header {
-  margin-bottom: 80px;
-  text-align: left;
+  margin-bottom: 60px;
+}
+
+.services-intro {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-top: 12px;
+  max-width: 560px;
 }
 
 .services-masonry {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
+  gap: 28px;
   align-items: start;
 }
 
 .service-masonry-card {
   background: var(--bg-soft);
-  padding: 50px;
+  padding: 44px;
   border-radius: var(--radius-lg);
   transition: var(--transition-smooth);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 400px;
+  min-height: 340px;
   border: 1px solid rgba(0,0,0,0.03);
 }
 
-.service-masonry-card.small {
-  min-height: 350px;
+.service-masonry-card:nth-child(even) {
+  margin-top: 50px;
 }
 
-.service-masonry-card:nth-child(even) {
-  margin-top: 60px;
+.service-masonry-card.featured {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.service-masonry-card.featured .card-content h3 {
+  color: var(--white);
+}
+
+.service-masonry-card.featured .card-content p {
+  color: rgba(255,255,255,0.8);
+}
+
+.service-masonry-card.featured .service-icon-box {
+  background: rgba(255,255,255,0.15);
+  color: var(--white);
+}
+
+.service-masonry-card.featured .service-tag {
+  background: rgba(255,255,255,0.2);
+  color: var(--white);
+}
+
+.service-masonry-card.featured .learn-more {
+  color: var(--white);
+}
+
+.service-masonry-card.featured .footer-line {
+  background: rgba(255,255,255,0.15);
 }
 
 .service-masonry-card:hover {
-  background: var(--white);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
-  transform: scale(1.02);
-  border-color: rgba(0,0,0,0.08);
 }
 
 .card-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 
 .service-icon-box {
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
   background: var(--white);
-  border-radius: 20px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -73,18 +104,18 @@
 }
 
 .card-content h3 {
-  margin-bottom: 15px;
-  font-size: 1.8rem;
+  margin-bottom: 12px;
+  font-size: 1.6rem;
 }
 
 .card-content p {
   color: var(--text-muted);
-  font-size: 1rem;
-  max-width: 90%;
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
 .card-footer {
-  margin-top: 40px;
+  margin-top: 32px;
   display: flex;
   align-items: center;
   gap: 15px;
@@ -96,6 +127,16 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--primary);
+  padding: 0;
+  transition: var(--transition-fast);
+}
+
+.learn-more:hover {
+  color: var(--accent);
 }
 
 .footer-line {
@@ -104,19 +145,24 @@
   background: rgba(0,0,0,0.06);
 }
 
+.services-cta-row {
+  text-align: center;
+  margin-top: 60px;
+}
+
 @media (max-width: 992px) {
-  .services-masonry { grid-template-columns: 1fr; gap: 30px; }
+  .services-masonry { grid-template-columns: 1fr; gap: 20px; }
   .service-masonry-card:nth-child(even) { margin-top: 0; }
-  .service-masonry-card { min-height: auto; padding: 40px; }
+  .service-masonry-card { min-height: auto; padding: 36px; }
 }
 
 @media (max-width: 480px) {
-  .service-masonry-card { padding: 30px 20px; }
-  .card-content h3 { font-size: 1.5rem; }
-  .services-header { margin-bottom: 40px; }
+  .service-masonry-card { padding: 28px 20px; }
+  .card-content h3 { font-size: 1.4rem; }
+  .services-header { margin-bottom: 36px; }
 }
 
 @media (max-width: 360px) {
-  .card-content h3 { font-size: 1.3rem; }
-  .card-content p { font-size: 0.9rem; }
+  .card-content h3 { font-size: 1.25rem; }
+  .card-content p { font-size: 0.88rem; }
 }

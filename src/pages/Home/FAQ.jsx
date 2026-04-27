@@ -1,36 +1,18 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronUp } from 'lucide-react';
+import { faqs } from '../../data/siteData';
 import './FAQ.css';
-
-const faqs = [
-  {
-    question: "What types of rehabilitation do you specialize in?",
-    answer: "We specialize in Neurological Rehabilitation (Stroke, SCI, Parkinson's), Orthopedic Rehab (Post-surgery, Fractures), Sports Injury Management, and Geriatric Care."
-  },
-  {
-    question: "Do I need a doctor's referral to visit Rugaan?",
-    answer: "While a referral is helpful, it is not mandatory. You can book an initial consultation directly with our senior specialists."
-  },
-  {
-    question: "How long does a typical session last?",
-    answer: "Most sessions last between 45 to 90 minutes, depending on the complexity of the treatment and the patient's endurance."
-  },
-  {
-    question: "Do you offer home-based rehabilitation services?",
-    answer: "Yes, we offer specialized home-care services in Bengaluru for patients who have mobility challenges. Contact us for availability."
-  }
-];
 
 const FAQ = () => {
   const [activeIndex, setActiveIndex] = useState(null);
 
   return (
-    <section className="faq section-padding">
+    <section className="faq section-padding" id="faq">
       <div className="container">
         <div className="section-header text-center">
-          <span className="section-subtitle">Common Queries</span>
-          <h2>Frequently Asked <span>Questions</span></h2>
+          <span className="text-accent">Common Questions</span>
+          <h2>Frequently Asked <span className="italic-text">Questions</span></h2>
         </div>
 
         <div className="faq-list">

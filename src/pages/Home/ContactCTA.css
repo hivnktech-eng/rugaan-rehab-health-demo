@@ -1,29 +1,28 @@
 .contact-cta {
   padding: 100px 0;
-  background: var(--bg-surface);
 }
 
 .cta-card {
-  padding: 80px;
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(15, 76, 92, 0.05) 0%, rgba(115, 147, 126, 0.05) 100%);
+  padding: 72px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(10, 61, 76, 0.05) 0%, rgba(95, 122, 104, 0.05) 100%);
   text-align: center;
 }
 
 .cta-content h2 {
-  font-size: 3.5rem;
-  margin-bottom: 20px;
+  font-size: 3rem;
+  margin-bottom: 16px;
 }
 
 .cta-content h2 span {
   color: var(--secondary);
 }
 
-.cta-content p {
-  font-size: 1.2rem;
+.cta-content > p {
+  font-size: 1.1rem;
   color: var(--text-muted);
-  margin-bottom: 40px;
-  max-width: 600px;
+  margin-bottom: 36px;
+  max-width: 560px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -32,33 +31,51 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.whatsapp-cta {
+  border-color: #25D366;
+  color: #25D366;
+}
+
+.whatsapp-cta:hover {
+  background: #25D366;
+  color: var(--white);
 }
 
 .cta-info {
   display: flex;
-  gap: 40px;
+  gap: 32px;
+  align-items: center;
 }
 
 .info-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: var(--primary);
   font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.hours-text {
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 @media (max-width: 768px) {
-  .cta-card {
-    padding: 40px 20px;
-  }
-  
-  .cta-content h2 {
-    font-size: 2.5rem;
-  }
-  
-  .cta-info {
-    flex-direction: column;
-    gap: 15px;
-  }
+  .cta-card { padding: 40px 24px; }
+  .cta-content h2 { font-size: 2.2rem; }
+  .hide-mobile { display: none; }
+  .cta-buttons { flex-direction: column; width: 100%; }
+  .cta-buttons .btn { width: 100%; }
+  .cta-info { flex-direction: column; gap: 12px; }
 }

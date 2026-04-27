@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, Send, MessageSquare, Clock } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, Clock } from 'lucide-react';
 import { useClinic } from '../../context/ClinicContext';
+import { siteInfo, serviceNames } from '../../data/siteData';
 import './Contact.css';
 
 const Contact = () => {
@@ -10,7 +11,7 @@ const Contact = () => {
     name: '',
     email: '',
     phone: '',
-    service: 'Neuro Rehab',
+    service: serviceNames[0],
     message: ''
   });
 
@@ -25,21 +26,21 @@ const Contact = () => {
   const contactOptions = [
     {
       icon: <Phone size={24} />,
-      title: "Tele-Consultation",
-      detail: "+91 98765 43210",
-      sub: "Mon-Sat, 9AM-8PM"
+      title: "Call Us",
+      detail: siteInfo.phone,
+      sub: siteInfo.hours
     },
     {
       icon: <Mail size={24} />,
-      title: "Electronic Mail",
-      detail: "care@rugaan.in",
-      sub: "24/7 Response"
+      title: "Email Us",
+      detail: siteInfo.email,
+      sub: "We respond within 24 hours"
     },
     {
       icon: <MapPin size={24} />,
-      title: "Center of Excellence",
-      detail: "12 Residency Rd, Bengaluru",
-      sub: "Flagship Facility"
+      title: "Visit Us",
+      detail: siteInfo.address,
+      sub: "Walk-ins welcome"
     }
   ];
 
@@ -52,7 +53,7 @@ const Contact = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-accent center"
           >
-            Connect With Us
+            Get In Touch
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
@@ -60,9 +61,9 @@ const Contact = () => {
             transition={{ delay: 0.1 }}
             className="center"
           >
-            Start Your <span className="italic-text">Journey</span>
+            Let's <span className="italic-text">Connect</span>
           </motion.h1>
-          <p className="center-desc">Our specialists are ready to discuss your recovery blueprint. Reach out through any channel below.</p>
+          <p className="center-desc">Have questions or ready to book? Reach out through any channel — we're here to help.</p>
         </div>
       </section>
 
@@ -85,6 +86,18 @@ const Contact = () => {
                 </div>
               </motion.div>
             ))}
+
+            <a 
+              href={`https://wa.me/${siteInfo.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-whatsapp-btn"
+            >
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M16.004 2.667A13.26 13.26 0 0 0 2.72 15.947a13.18 13.18 0 0 0 1.792 6.627L2.667 29.333l6.96-1.824A13.27 13.27 0 0 0 16.004 29.333c7.36 0 13.329-5.973 13.329-13.333S23.364 2.667 16.004 2.667Z"/>
+              </svg>
+              Chat on WhatsApp
+            </a>
           </div>
 
           <div className="contact-form-container glass">
@@ -95,9 +108,9 @@ const Contact = () => {
                 className="success-state"
               >
                 <div className="pulse-circle"><Send size={40} /></div>
-                <h2>Inquiry Received</h2>
-                <p>We've logged your request. A rehabilitation specialist will review your details and contact you shortly.</p>
-                <button className="btn btn-outline" onClick={() => setSubmitted(false)}>Send Again</button>
+                <h2>Message Sent!</h2>
+                <p>Thank you for reaching out. Our team will review your message and get back to you shortly.</p>
+                <button className="btn btn-outline" onClick={() => setSubmitted(false)}>Send Another</button>
               </motion.div>
             ) : (
               <form className="modern-form" onSubmit={handleSubmit}>
@@ -107,7 +120,7 @@ const Contact = () => {
                 </div>
                 
                 <div className="form-group">
-                  <label>Patient Name</label>
+                  <label>Your Name</label>
                   <input 
                     type="text" 
                     required 
@@ -125,11 +138,11 @@ const Contact = () => {
                       required 
                       value={formData.email}
                       onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      placeholder="email@domain.com"
+                      placeholder="email@example.com"
                     />
                   </div>
                   <div className="form-group">
-                    <label>Contact Number</label>
+                    <label>Phone Number</label>
                     <input 
                       type="tel" 
                       required 
@@ -141,30 +154,29 @@ const Contact = () => {
                 </div>
 
                 <div className="form-group">
-                  <label>Area of Interest</label>
+                  <label>Service of Interest</label>
                   <select 
                     value={formData.service}
                     onChange={(e) => setFormData({...formData, service: e.target.value})}
                   >
-                    <option>Neuro Rehab</option>
-                    <option>Sports Science</option>
-                    <option>Pain Management</option>
-                    <option>Geriatric Care</option>
+                    {serviceNames.map(name => (
+                      <option key={name} value={name}>{name}</option>
+                    ))}
                   </select>
                 </div>
 
                 <div className="form-group">
-                  <label>Additional Notes</label>
+                  <label>Your Message</label>
                   <textarea 
                     rows="4" 
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    placeholder="Briefly describe the condition..."
+                    placeholder="Tell us how we can help..."
                   ></textarea>
                 </div>
 
                 <button type="submit" className="btn btn-primary">
-                  Transmit Message <Send size={16} />
+                  Send Message <Send size={16} />
                 </button>
               </form>
             )}
